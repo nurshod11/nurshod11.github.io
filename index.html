@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NURSHOD BLOG</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+        url("https://i.pinimg.com/1200x/85/5d/94/855d94bba73a0897bfaff054599c06dd.jpg")
+        no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .animated-text {
+      position: absolute;
+      top: 40px;
+      width: 100%;
+      text-align: center;
+      font-size: 3em;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px #000, 0 0 25px cyan, 0 0 40px lime;
+      animation: fadeSlide 2.5s linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes fadeSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      10% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      80% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+    }
+
+    header {
+      text-align: center;
+      padding: 250px 20px 60px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      letter-spacing: 4px;
+      color: #fff;
+      text-shadow: 0 0 15px #000, 0 0 30px red, 0 0 45px lime, 0 0 60px cyan;
+      animation: rgbGlow 3s linear infinite;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin-top: 30px;
+    }
+
+    nav ul li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2em;
+      border: 2px solid white;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background-color: rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      animation: rgbGlow 3s infinite alternate;
+      transition: transform 0.3s ease;
+    }
+
+    nav ul li a img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+
+    nav ul li a:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes rgbGlow {
+      0% {
+        text-shadow: 0 0 10px red, 0 0 20px orange;
+        border-color: red;
+      }
+      25% {
+        text-shadow: 0 0 10px orange, 0 0 20px yellow;
+        border-color: yellow;
+      }
+      50% {
+        text-shadow: 0 0 10px lime, 0 0 20px cyan;
+        border-color: cyan;
+      }
+      75% {
+        text-shadow: 0 0 10px blue, 0 0 20px violet;
+        border-color: violet;
+      }
+      100% {
+        text-shadow: 0 0 10px violet, 0 0 20px red;
+        border-color: red;
+      }
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      font-weight: bold;
+      text-shadow: 0 0 10px #000, 0 0 20px lime;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .animated-text {
+        font-size: 2em;
+        top: 30px;
+      }
+      h1 {
+        font-size: 2.5em;
+      }
+      nav ul {
+        gap: 20px;
+      }
+      nav ul li a {
+        font-size: 1em;
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="rain"></canvas>
+
+  <div class="animated-text" id="changingText">HI BUDDY!</div>
+
+  <header>
+    <h1>NURSHOD BLOG</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">ABOUT ME😎</a></li>
+        <li><a href="#contacts">CONTACTS📞</a></li>
+        <li>
+          <a href="https://t.me/nurshod_uzz" target="_blank">
+            <img src="https://pngdownload.io/wp-content/uploads/2025/07/Telegram-Logo-Icon-Messaging-App.webp" alt="Telegram Logo">
+            TELEGRAM
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/nurshod_uzz/" target="_blank">
+            <img src="https://img.freepik.com/premium-vector/instagram-vector-logo-icon-social-media-logotype_901408-392.jpg?semt=ais_hybrid&w=740&q=80" alt="Instagram Logo">
+            INSTAGRAM
+          </a>
+        </li>
+        <li>
+          <a href="https://t.me/simp1echanne1" target="_blank">
+            <img src="https://pngdownload.io/wp-content/uploads/2025/07/Telegram-Logo-Icon-Messaging-App.webp" alt="Telegram Logo">
+            TELEGRAM BLOG⚡️
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <footer>
+    <p>&copy; 2025-2026 | Built with by Nurshod 🔥</p>
+  </footer>
+
+  <script>
+    const texts = ["HI BUDDY!", "I'M NURSHOD", "IT'S MY WEB PORTFOLIO"];
+    let index = 0;
+    const textEl = document.getElementById("changingText");
+
+    setInterval(() => {
+      index = (index + 1) % texts.length;
+      textEl.textContent = texts[index];
+    }, 2500);
+
+    const canvas = document.getElementById('rain');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const drops = [];
+    const dropCount = window.innerWidth > 768 ? 70 : 30;
+
+    for (let i = 0; i < dropCount; i++) {
+      drops.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        len: 10 + Math.random() * 15,
+        speed: 8 + Math.random() * 6
+      });
+    }
+
+    function drawRain() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.strokeStyle = 'rgba(180,180,255,0.7)';
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = 'round';
+
+      for (let i = 0; i < drops.length; i++) {
+        const d = drops[i];
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x, d.y + d.len);
+        ctx.stroke();
+      }
+
+      updateRain();
+      requestAnimationFrame(drawRain);
+    }
+
+    function updateRain() {
+      for (let i = 0; i < drops.length; i++) {
+        const d = drops[i];
+        d.y += d.speed;
+        if (d.y > height) {
+          d.y = -20;
+          d.x = Math.random() * width;
+          d.speed = 8 + Math.random() * 6;
+        }
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    drawRain();
+  </script>
+</body>
+</html>
